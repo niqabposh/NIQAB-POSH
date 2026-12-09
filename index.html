@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Abdullah Sial Non Custom Mobile Shop - Islamabad - 200 Mobiles</title>
+<title>Abdullah Sial Non Custom Mobile Shop - Islamabad</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial;background:#f1f5f9}
@@ -11,19 +11,19 @@ body{font-family:Arial;background:#f1f5f9}
 .header a{background:#25D366;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:700}
 .hero{background:white;margin:12px;border-radius:14px;padding:16px;display:grid;grid-template-columns:1.3fr 0.7fr;gap:12px}
 .paybox{background:#0f172a;color:white;border-radius:12px;padding:14px}
-.paybox h3{color:#38bdf8;font-size:14px;margin-bottom:8px}
-.item{background:rgba(255,255,255,0.1);padding:8px;border-radius:8px;margin:6px 0;font-size:13px}
 .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;padding:12px}
 .card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.08);position:relative}
-.slider{position:relative;height:160px;background:#f8fafc;overflow:hidden}
-.slider img{width:100%;height:160px;object-fit:contain;position:absolute;top:0;left:0;opacity:0;transition:0.4s}
-.slider img.active{opacity:1}
-.dots{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
-.dots span{width:6px;height:6px;background:#cbd5e1;border-radius:50%;cursor:pointer}
-.dots span.active{background:#0f172a}
+.phone-box{height:170px;display:flex;align-items:center;justify-content:center;gap:8px;position:relative}
+.phone{width:62px;height:125px;border-radius:16px;border:3px solid #111;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 4px 10px rgba(0,0,0,0.2)}
+.phone.front{background:#111;color:white}
+.phone.back{transform:rotate(8deg)}
+.phone .cam{width:26px;height:26px;background:#111;border-radius:50%;border:2px solid #444;position:absolute;top:8px;left:8px}
+.phone .cam2{width:12px;height:12px;background:#333;border-radius:50%;position:absolute;top:42px;left:12px}
+.phone .brand{font-size:9px;font-weight:800;margin-top:25px;text-align:center;line-height:1.2}
+.phone .screen{width:48px;height:90px;background:linear-gradient(180deg,#38bdf8,#0ea5e9);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
 .discount{position:absolute;top:8px;left:8px;background:#ef4444;color:white;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:700;z-index:2}
 .body{padding:10px}
-.body h4{font-size:12px;height:36px;overflow:hidden}
+.body h4{font-size:12px;min-height:36px}
 .price .old{font-size:11px;color:#94a3b8;text-decoration:line-through}
 .price .new{font-size:15px;font-weight:800}
 .pta{font-size:10px;background:#dcfce7;color:#166534;padding:2px 6px;border-radius:10px;display:inline-block;margin-top:3px}
@@ -37,37 +37,26 @@ body{font-family:Arial;background:#f1f5f9}
 <a href="https://wa.me/923228664858?text=Salam%20Abdullah%20Sial%20bhai">WhatsApp 03228664858</a>
 </div>
 <div class="hero">
-<div>
-<h2 style="font-size:18px">Islamabad - Blue Area - 200 HD Models</h2>
-<p style="font-size:12px;color:#475569;margin-top:8px">Har mobile ki 3 HD tasveer - Front, Back, Side - PTA Approved - Discount 30% se 50% - Max Price 1,50,000 - JazzCash Easypaisa 03228664858</p>
-</div>
-<div class="paybox">
-<h3>JazzCash / Easypaisa - 03228664858</h3>
-<div class="item">Title: Abdullah Sial - Islamabad</div>
-<div class="item">WhatsApp: 03228664858</div>
-<div class="item">📍 Blue Area, Islamabad - Delivery All Pakistan</div>
-</div>
+<div><h2 style="font-size:18px">Islamabad - Blue Area - 200 HD Models</h2><p style="font-size:12px;color:#475569;margin-top:8px">Har mobile ki Front + Back tasveer - PTA Approved - Discount 30% se 50% - Max Price 1,50,000 - JazzCash Easypaisa 03228664858</p></div>
+<div class="paybox"><h3 style="color:#38bdf8;font-size:14px">JazzCash / Easypaisa - 03228664858</h3><div style="background:rgba(255,255,255,0.1);padding:8px;border-radius:8px;margin:6px 0;font-size:13px">Title: Abdullah Sial - Islamabad</div><div style="background:rgba(255,255,255,0.1);padding:8px;border-radius:8px;margin:6px 0;font-size:13px">WhatsApp: 03228664858</div><div style="background:rgba(255,255,255,0.1);padding:8px;border-radius:8px;margin:6px 0;font-size:13px">📍 Blue Area, Islamabad - Delivery All Pakistan</div></div>
 </div>
 <div class="products" id="grid"></div>
 <script>
 const WA_NUMBER = "923228664858";
-const FALLBACK = "https://picsum.photos/seed/phone/400/400";
-
-const brandImgs = {
-"Infinix": ["https://fdn2.gsmarena.com/vv/pics/infinix/infinix-note-30-pro-1.jpg","https://fdn2.gsmarena.com/vv/pics/infinix/infinix-hot-40-pro-1.jpg","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80"],
-"Tecno": ["https://fdn2.gsmarena.com/vv/pics/tecno/tecno-camon-20-premier-1.jpg","https://fdn2.gsmarena.com/vv/pics/tecno/tecno-spark-20-pro-1.jpg","https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&q=80"],
-"OnePlus": ["https://fdn2.gsmarena.com/vv/pics/oneplus/oneplus-11-1.jpg","https://fdn2.gsmarena.com/vv/pics/oneplus/oneplus-10-pro-1.jpg","https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&q=80"],
-"iPhone": ["https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-14-pro-max-1.jpg","https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-13-pro-max-1.jpg","https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=80"],
-"Samsung": ["https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s23-ultra-1.jpg","https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-a54-1.jpg","https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&q=80"],
-"Oppo": ["https://fdn2.gsmarena.com/vv/pics/oppo/oppo-reno-10-pro-plus-1.jpg","https://fdn2.gsmarena.com/vv/pics/oppo/oppo-a78-1.jpg","https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&q=80"],
-"Vivo": ["https://fdn2.gsmarena.com/vv/pics/vivo/vivo-v27-pro-1.jpg","https://fdn2.gsmarena.com/vv/pics/vivo/vivo-v29-pro-1.jpg","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80"],
-"Realme": ["https://fdn2.gsmarena.com/vv/pics/realme/realme-11-pro-plus-1.jpg","https://fdn2.gsmarena.com/vv/pics/realme/realme-gt-3-1.jpg","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"],
-"Redmi": ["https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-redmi-note-13-pro-1.jpg","https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-redmi-note-12-pro-plus-1.jpg","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"],
-"Pixel": ["https://fdn2.gsmarena.com/vv/pics/google/google-pixel-7-pro-1.jpg","https://fdn2.gsmarena.com/vv/pics/google/google-pixel-7a-1.jpg","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80"],
-"Poco": ["https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-poco-f5-pro-1.jpg","https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-poco-x5-pro-1.jpg","https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&q=80"],
-"Nothing": ["https://fdn2.gsmarena.com/vv/pics/nothing/nothing-phone-2-1.jpg","https://fdn2.gsmarena.com/vv/pics/nothing/nothing-phone-1-1.jpg","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80"]
+const colors = {
+"Infinix":"linear-gradient(180deg,#f59e0b,#ef4444)",
+"Tecno":"linear-gradient(180deg,#06b6d4,#3b82f6)",
+"OnePlus":"linear-gradient(180deg,#ef4444,#7f1d1d)",
+"iPhone":"linear-gradient(180deg,#94a3b8,#334155)",
+"Samsung":"linear-gradient(180deg,#3b82f6,#1e40af)",
+"Oppo":"linear-gradient(180deg,#10b981,#065f46)",
+"Vivo":"linear-gradient(180deg,#8b5cf6,#4c1d95)",
+"Realme":"linear-gradient(180deg,#facc15,#eab308)",
+"Redmi":"linear-gradient(180deg,#f97316,#c2410c)",
+"Pixel":"linear-gradient(180deg,#22c55e,#15803d)",
+"Poco":"linear-gradient(180deg,#eab308,#854d0e)",
+"Nothing":"linear-gradient(180deg,#e2e8f0,#64748b)"
 };
-
 const models = [
 "Infinix Hot 40 Pro 256GB","Infinix Hot 40 256GB","Infinix Note 30 Pro 256GB","Infinix Note 30 256GB","Infinix Zero 30 256GB","Infinix Zero Ultra 256GB","Infinix Smart 8 Pro 128GB","Infinix Smart 8 128GB","Infinix Hot 30 128GB","Infinix Hot 30i 128GB","Infinix Note 40 Pro 256GB","Infinix Note 40 256GB","Infinix GT 20 Pro 256GB","Infinix Zero 40 256GB","Infinix Hot 50 Pro 256GB","Infinix Hot 50 128GB","Infinix Smart 9 128GB",
 "Tecno Spark 20 Pro 256GB","Tecno Spark 20 256GB","Tecno Spark Go 2024 128GB","Tecno Camon 20 Premier 256GB","Tecno Camon 20 Pro 256GB","Tecno Camon 20 256GB","Tecno Pova 5 Pro 256GB","Tecno Pova 5 128GB","Tecno Phantom X2 Pro 256GB","Tecno Phantom V Flip 256GB","Tecno Camon 30 256GB","Tecno Camon 30 Pro 256GB","Tecno Spark 30 Pro 256GB","Tecno Spark 30 128GB","Tecno Pova 6 Pro 256GB","Tecno Pova 6 256GB","Tecno Pop 8 128GB",
@@ -82,45 +71,24 @@ const models = [
 "Poco F5 Pro 256GB","Poco X5 Pro 256GB","Poco X6 Pro 256GB","Poco M6 Pro 256GB","Poco C65 256GB","Poco F6 Pro 256GB","Poco X6 256GB","Poco M5s 128GB","Poco F5 256GB","Poco X5 256GB",
 "Nothing Phone 2 256GB","Nothing Phone 2a 256GB","Nothing Phone 1 256GB","Nothing Phone 2a Plus 256GB"
 ];
-
 let data = models.slice(0,200).map((name,i)=>{
   let brand = name.split(" ")[0];
   if(name.startsWith("Google")) brand = "Pixel";
   if(name.startsWith("Nothing")) brand = "Nothing";
-  let imgs = brandImgs[brand] || brandImgs["Samsung"];
   let oldPrice = 22000 + ((i*3713) % 128000);
   if(oldPrice > 150000) oldPrice = 150000;
   let disc = 30 + (i % 21);
   let newPrice = Math.round(oldPrice * (100-disc)/100 / 100)*100;
-  return [name, newPrice.toString(), oldPrice.toString(), disc, imgs];
+  return {name, brand, newPrice, oldPrice, disc};
 });
-
-function makeCard(m, idx){
-  return `<div class="card"><div class="discount">${m[3]}% OFF</div><div class="slider" id="slider-${idx}"><img src="${m[4][0]}" onerror="this.onerror=null;this.src='${FALLBACK}'" class="active" loading="lazy"><img src="${m[4][1]}" onerror="this.onerror=null;this.src='${FALLBACK}'" loading="lazy"><img src="${m[4][2]}" onerror="this.onerror=null;this.src='${FALLBACK}'" loading="lazy"><div class="dots"><span class="active" onclick="showSlide(${idx},0)"></span><span onclick="showSlide(${idx},1)"></span><span onclick="showSlide(${idx},2)"></span></div></div><div class="body"><h4>${m[0]}</h4><span class="pta">PTA Approved | Non-Custom</span><div class="price"><div class="old">Rs ${m[2]}</div><div class="new">Rs ${m[1]}</div></div><button class="btn" onclick="order('${m[0]} Rs ${m[1]}')">Order Now</button></div></div>`;
-}
-document.getElementById('grid').innerHTML = data.map((m,i)=>makeCard(m,i)).join('');
-function showSlide(cardIdx, imgIdx){
-  let slider = document.getElementById(`slider-${cardIdx}`);
-  let imgs = slider.querySelectorAll('img');
-  let dots = slider.querySelectorAll('.dots span');
-  imgs.forEach(im=>im.classList.remove('active'));
-  dots.forEach(d=>d.classList.remove('active'));
-  imgs[imgIdx].classList.add('active');
-  dots[imgIdx].classList.add('active');
-}
+document.getElementById('grid').innerHTML = data.map((m)=>{
+  let bg = colors[m.brand] || colors["Samsung"];
+  return `<div class="card"><div class="discount">${m.disc}% OFF</div><div class="phone-box" style="background:#f8fafc"><div class="phone front"><div class="screen">📱</div><div style="font-size:8px;margin-top:4px">${m.brand}</div></div><div class="phone back" style="background:${bg}"><div class="cam"></div><div class="cam2"></div><div class="brand">${m.brand}<br>5G</div></div></div><div class="body"><h4>${m.name}</h4><span class="pta">PTA Approved | Non-Custom</span><div class="price"><div class="old">Rs ${m.oldPrice}</div><div class="new">Rs ${m.newPrice}</div></div><button class="btn" onclick="order('${m.name} Rs ${m.newPrice}')">Order Now</button></div></div>`;
+}).join('');
 function order(txt){
   let msg = "Salam Abdullah Sial bhai, mujhe " + txt + " chahiye Islamabad shop se";
   window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
 }
-setInterval(()=>{
-  data.forEach((_, idx)=>{
-    let slider = document.getElementById(`slider-${idx}`);
-    if(!slider) return;
-    let active = Array.from(slider.querySelectorAll('img')).findIndex(im=>im.classList.contains('active'));
-    let next = (active+1)%3;
-    showSlide(idx,next);
-  });
-},4000);
 </script>
 </body>
 </html>
