@@ -33,8 +33,8 @@ body{font-family:Arial;background:#f1f5f9}
 </head>
 <body>
 <div class="header">
-<h1>ABDULLAH SIAL NON CUSTOM SHOP - ISLAMABAD</h1>
-<a href="https://wa.me/923228664858">WhatsApp 03228664858</a>
+<h1>ABDULLAH SIAL NON CUSTOM MOBILE SHOP - ISLAMABAD</h1>
+<a href="https://wa.me/923228664858?text=Salam%20Abdullah%20Sial%20bhai">WhatsApp 03228664858</a>
 </div>
 <div class="hero">
 <div>
@@ -51,20 +51,21 @@ body{font-family:Arial;background:#f1f5f9}
 <div class="products" id="grid"></div>
 <script>
 const WA_NUMBER = "923228664858";
+const FALLBACK = "https://picsum.photos/seed/phone/400/400";
 
 const brandImgs = {
-"Infinix": ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400","https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400"],
-"Tecno": ["https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"],
-"OnePlus": ["https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"],
-"iPhone": ["https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400","https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=400","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400"],
-"Samsung": ["https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"],
-"Oppo": ["https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400"],
-"Vivo": ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400","https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"],
-"Realme": ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400","https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400"],
-"Redmi": ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400","https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400"],
-"Pixel": ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400","https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400"],
-"Poco": ["https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"],
-"Nothing": ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400","https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400"]
+"Infinix": ["https://fdn2.gsmarena.com/vv/pics/infinix/infinix-note-30-pro-1.jpg","https://fdn2.gsmarena.com/vv/pics/infinix/infinix-hot-40-pro-1.jpg","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80"],
+"Tecno": ["https://fdn2.gsmarena.com/vv/pics/tecno/tecno-camon-20-premier-1.jpg","https://fdn2.gsmarena.com/vv/pics/tecno/tecno-spark-20-pro-1.jpg","https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&q=80"],
+"OnePlus": ["https://fdn2.gsmarena.com/vv/pics/oneplus/oneplus-11-1.jpg","https://fdn2.gsmarena.com/vv/pics/oneplus/oneplus-10-pro-1.jpg","https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&q=80"],
+"iPhone": ["https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-14-pro-max-1.jpg","https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-13-pro-max-1.jpg","https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=80"],
+"Samsung": ["https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s23-ultra-1.jpg","https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-a54-1.jpg","https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&q=80"],
+"Oppo": ["https://fdn2.gsmarena.com/vv/pics/oppo/oppo-reno-10-pro-plus-1.jpg","https://fdn2.gsmarena.com/vv/pics/oppo/oppo-a78-1.jpg","https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&q=80"],
+"Vivo": ["https://fdn2.gsmarena.com/vv/pics/vivo/vivo-v27-pro-1.jpg","https://fdn2.gsmarena.com/vv/pics/vivo/vivo-v29-pro-1.jpg","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80"],
+"Realme": ["https://fdn2.gsmarena.com/vv/pics/realme/realme-11-pro-plus-1.jpg","https://fdn2.gsmarena.com/vv/pics/realme/realme-gt-3-1.jpg","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"],
+"Redmi": ["https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-redmi-note-13-pro-1.jpg","https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-redmi-note-12-pro-plus-1.jpg","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80"],
+"Pixel": ["https://fdn2.gsmarena.com/vv/pics/google/google-pixel-7-pro-1.jpg","https://fdn2.gsmarena.com/vv/pics/google/google-pixel-7a-1.jpg","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80"],
+"Poco": ["https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-poco-f5-pro-1.jpg","https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-poco-x5-pro-1.jpg","https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&q=80"],
+"Nothing": ["https://fdn2.gsmarena.com/vv/pics/nothing/nothing-phone-2-1.jpg","https://fdn2.gsmarena.com/vv/pics/nothing/nothing-phone-1-1.jpg","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80"]
 };
 
 const models = [
@@ -84,6 +85,8 @@ const models = [
 
 let data = models.slice(0,200).map((name,i)=>{
   let brand = name.split(" ")[0];
+  if(name.startsWith("Google")) brand = "Pixel";
+  if(name.startsWith("Nothing")) brand = "Nothing";
   let imgs = brandImgs[brand] || brandImgs["Samsung"];
   let oldPrice = 22000 + ((i*3713) % 128000);
   if(oldPrice > 150000) oldPrice = 150000;
@@ -93,7 +96,7 @@ let data = models.slice(0,200).map((name,i)=>{
 });
 
 function makeCard(m, idx){
-  return `<div class="card"><div class="discount">${m[3]}% OFF</div><div class="slider" id="slider-${idx}"><img src="${m[4][0]}" class="active" loading="lazy"><img src="${m[4][1]}" loading="lazy"><img src="${m[4][2]}" loading="lazy"><div class="dots"><span class="active" onclick="showSlide(${idx},0)"></span><span onclick="showSlide(${idx},1)"></span><span onclick="showSlide(${idx},2)"></span></div></div><div class="body"><h4>${m[0]}</h4><span class="pta">PTA Approved | Non-Custom</span><div class="price"><div class="old">Rs ${m[2]}</div><div class="new">Rs ${m[1]}</div></div><button class="btn" onclick="order('${m[0]} Rs ${m[1]}')">Order Now</button></div></div>`;
+  return `<div class="card"><div class="discount">${m[3]}% OFF</div><div class="slider" id="slider-${idx}"><img src="${m[4][0]}" onerror="this.onerror=null;this.src='${FALLBACK}'" class="active" loading="lazy"><img src="${m[4][1]}" onerror="this.onerror=null;this.src='${FALLBACK}'" loading="lazy"><img src="${m[4][2]}" onerror="this.onerror=null;this.src='${FALLBACK}'" loading="lazy"><div class="dots"><span class="active" onclick="showSlide(${idx},0)"></span><span onclick="showSlide(${idx},1)"></span><span onclick="showSlide(${idx},2)"></span></div></div><div class="body"><h4>${m[0]}</h4><span class="pta">PTA Approved | Non-Custom</span><div class="price"><div class="old">Rs ${m[2]}</div><div class="new">Rs ${m[1]}</div></div><button class="btn" onclick="order('${m[0]} Rs ${m[1]}')">Order Now</button></div></div>`;
 }
 document.getElementById('grid').innerHTML = data.map((m,i)=>makeCard(m,i)).join('');
 function showSlide(cardIdx, imgIdx){
@@ -105,7 +108,10 @@ function showSlide(cardIdx, imgIdx){
   imgs[imgIdx].classList.add('active');
   dots[imgIdx].classList.add('active');
 }
-function order(txt){ window.open(`https://wa.me/${WA_NUMBER}?text=Salam Abdullah Sial bhai, mujhe ${encodeURIComponent(txt)} chahiye Islamabad shop se`,'_blank'); }
+function order(txt){
+  let msg = "Salam Abdullah Sial bhai, mujhe " + txt + " chahiye Islamabad shop se";
+  window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+}
 setInterval(()=>{
   data.forEach((_, idx)=>{
     let slider = document.getElementById(`slider-${idx}`);
